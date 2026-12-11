@@ -26,3 +26,5 @@ output{display:block;margin:.18rem 0 .35rem;color:var(--bright);font-size:1.5rem
 button{background:#293e48;color:var(--ink);border:1px solid #577079;border-radius:7px;padding:.5rem .75rem;font:inherit;cursor:pointer;white-space:nowrap}
 button:hover{background:#36535f}footer{margin-top:18px;font-size:.875rem;color:var(--muted)}a{color:var(--bright)}
 @media(max-width:640px){main{width:calc(100% - 30px);padding-top:30px}.workspace{grid-template-columns:1fr}section{padding:16px}.upload{min-height:132px}}
+
+.paste-actions{display:flex;align-items:center;gap:.55rem;margin:0 0 8px}.paste-actions button{font-size:.9rem}.paste-actions kbd{color:var(--muted);font:inherit;font-size:.85rem}button:disabled{opacity:.55;cursor:default}

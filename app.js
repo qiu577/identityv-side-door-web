@@ -63,7 +63,7 @@ function render(id,items){
 function reset(){
   revision++;pendingWorker?.terminate();pendingWorker=null;candidates=[];
   for(const input of [door,supplement]){input.value='';preview(input);}
-  supplement.disabled=true;supplement.parentElement.querySelector('span').textContent='先输入侧门图';
+  supplement.disabled=true;$('paste-supplement').disabled=true;supplement.parentElement.querySelector('span').textContent='先输入侧门图';
   render('door-ranks',[]);render('supp-ranks',[]);
   answer.textContent='等待门图';status.textContent='图片在浏览器内处理。首次识别需加载模型。';
 }
@@ -92,7 +92,7 @@ async function runDoor(file){
     const values=Array.from(logits.data), max=Math.max(...values), exp=values.map(v=>Math.exp(v-max)), sum=exp.reduce((a,b)=>a+b);
     candidates=exp.map((v,i)=>({score:v/sum,label:'map_'+String(i+1).padStart(2,'0')})).sort((a,b)=>b.score-a.score).slice(0,5);
     render('door-ranks',candidates);
-    supplement.disabled=false;supplement.parentElement.querySelector('span').textContent='选择或拖入补充图';
+    supplement.disabled=false;$('paste-supplement').disabled=false;supplement.parentElement.querySelector('span').textContent='选择或拖入补充图';
     const good=candidates[0].score>=.8&&candidates[0].score-candidates[1].score>=.2;
     answer.textContent=good?candidates[0].label:'等待补充图';
     status.textContent=good?'门图已确认。可以用补充图复核。':'已筛出 5 张候选地图，请输入补充图。';
@@ -133,3 +133,41 @@ for(const [input,run] of [[door,runDoor],[supplement,runSupplement]]){
   area.addEventListener('drop',e=>{e.preventDefault();area.classList.remove('drag');if(!input.disabled&&e.dataTransfer.files[0])run(e.dataTransfer.files[0]);});
 }
 $('reset').addEventListener('click',reset);
+
+function clipboardFile(blob,type){
+  return new File([blob],'clipboard.'+(type.split('/')[1]||'png'),{type});
+}
+document.addEventListener('paste',event=>{
+  const payload=event.clipboardData;
+  if(!payload)return;
+  const file=Array.from(payload.files).find(item=>item.type.startsWith('image/'))??
+    Array.from(payload.items).find(item=>item.kind==='file'&&item.type.startsWith('image/'))?.getAsFile();
+  if(!file){
+    status.textContent='请先截图或复制一张图片，再回到网页按 Ctrl+V。';
+    return;
+  }
+  event.preventDefault();
+  if(!candidates.length||door.parentElement.contains(event.target)||event.target===$('paste-door')){
+    runDoor(file);
+  }else{
+    runSupplement(file);
+  }
+});
+async function pasteImage(run){
+  if(!navigator.clipboard?.read){
+    status.textContent='请先截图或复制图片，然后在网页里按 Ctrl+V。';
+    return;
+  }
+  try{
+    const items=await navigator.clipboard.read();
+    for(const item of items){
+      const type=item.types.find(t=>t.startsWith('image/'));
+      if(type){run(clipboardFile(await item.getType(type),type));return;}
+    }
+    status.textContent='剪贴板里没有图片，请先截图或复制图片。';
+  }catch{
+    status.textContent='浏览器未允许读取剪贴板。请使用 Ctrl+V，或直接选择图片文件。';
+  }
+}
+$('paste-door').addEventListener('click',()=>pasteImage(runDoor));
+$('paste-supplement').addEventListener('click',()=>pasteImage(runSupplement));

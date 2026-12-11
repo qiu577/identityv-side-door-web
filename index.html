@@ -21,12 +21,14 @@
 <h2 id="door-title">侧门图</h2>
 <p class="hint">截取门标和附近 1–2 个岔口。</p>
 <label class="upload"><input id="door" type="file" accept="image/png,image/jpeg,image/webp,image/bmp"><span>选择或拖入门图</span><img alt="侧门截图预览" hidden></label>
+<div class="paste-actions"><button type="button" id="paste-door">粘贴门图</button><kbd>Ctrl+V</kbd></div>
 <ol id="door-ranks" aria-label="门图候选排名"></ol>
 </section>
 <section aria-labelledby="supp-title">
 <h2 id="supp-title">补充图</h2>
 <p class="hint">选另一块可以看清房间和走廊的区域。</p>
 <label class="upload"><input id="supplement" type="file" accept="image/png,image/jpeg,image/webp,image/bmp" disabled><span>先输入侧门图</span><img alt="补充截图预览" hidden></label>
+<div class="paste-actions"><button type="button" id="paste-supplement" disabled>粘贴补充图</button><kbd>Ctrl+V</kbd></div>
 <ol id="supp-ranks" aria-label="补充图排名"></ol>
 </section>
 </div>

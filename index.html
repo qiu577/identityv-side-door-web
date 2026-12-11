@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>困难一楼 · 侧门识图</title>
+<meta name="description" content="用侧门截图筛选地图，用补充截图确认。">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<main>
+<header>
+<p class="context">第五人格 / 厄运之女 / 困难一楼</p>
+<h1>侧门识图<span>.</span></h1>
+<p class="intro">先用侧门截图筛选地图，再用同一局的补充图确认。</p>
+</header>
+<div class="workspace">
+<section aria-labelledby="door-title">
+<h2 id="door-title">侧门图</h2>
+<p class="hint">截取门标和附近 1–2 个岔口。</p>
+<label class="upload"><input id="door" type="file" accept="image/png,image/jpeg,image/webp,image/bmp"><span>选择或拖入门图</span><img alt="侧门截图预览" hidden></label>
+<ol id="door-ranks" aria-label="门图候选排名"></ol>
+</section>
+<section aria-labelledby="supp-title">
+<h2 id="supp-title">补充图</h2>
+<p class="hint">选另一块可以看清房间和走廊的区域。</p>
+<label class="upload"><input id="supplement" type="file" accept="image/png,image/jpeg,image/webp,image/bmp" disabled><span>先输入侧门图</span><img alt="补充截图预览" hidden></label>
+<ol id="supp-ranks" aria-label="补充图排名"></ol>
+</section>
+</div>
+<section class="result" aria-label="识别结果"><div>
+<p>识别结果</p><output id="answer">等待门图</output>
+<div id="status" role="status">图片在浏览器内处理。首次识别需加载模型。</div>
+</div><button type="button" id="reset">清除图片</button></section>
+<footer>基于非官方项目 <a href="https://github.com/LD-592114824/identityv-map-assistant" rel="noreferrer">第五人格摸金助手</a> · 适用于裁好的俯视小地图。</footer>
+</main>
+</body>
+</html>

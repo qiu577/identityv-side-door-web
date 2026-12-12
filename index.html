@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>困难一楼 · 侧门识图</title>
 <meta name="description" content="用侧门截图筛选地图，用补充截图确认。">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style-v2.css">
 <script defer src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
-<script defer src="app.js"></script>
+<script defer src="app-v2.js"></script>
 </head>
 <body>
 <main>
@@ -16,6 +16,7 @@
 <h1>侧门识图<span>.</span></h1>
 <p class="intro">先用侧门截图筛选地图，再用同一局的补充图确认。</p>
 </header>
+<aside class="guide" id="guide"><strong>走到岔路口，再截图</strong><span>门图尽量保留侧门标记和附近 1–2 个岔口。</span></aside>
 <div class="workspace">
 <section aria-labelledby="door-title">
 <h2 id="door-title">侧门图</h2>
@@ -30,6 +31,11 @@
 <label class="upload"><input id="supplement" type="file" accept="image/png,image/jpeg,image/webp,image/bmp" disabled><span>先输入侧门图</span><img alt="补充截图预览" hidden></label>
 <div class="paste-actions"><button type="button" id="paste-supplement" disabled>粘贴补充图</button><kbd>Ctrl+V</kbd></div>
 <ol id="supp-ranks" aria-label="补充图排名"></ol>
+</section>
+<section aria-labelledby="atlas-title">
+<h2 id="atlas-title">完整地图轮廓</h2>
+<p class="hint" id="atlas-state">输入门图后显示</p>
+<div class="atlas-frame"><canvas id="atlas-map" aria-label="完整地图轮廓" hidden></canvas></div>
 </section>
 </div>
 <section class="result" aria-label="识别结果"><div>
